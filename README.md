@@ -11,6 +11,14 @@ bonus points.
 The address bar always holds the current puzzle (`#knowledge-plato-kant-easy`), so
 copying the address shares it.
 
+## Star Wars version
+
+`star-wars/` is a self-contained fan version, served at `/star-wars/`: link two
+characters across the ages through the people they fought or argued with, and judge
+each clash as **blades** or **words**. It covers the films, the shows and KOTOR I and
+II (light side). Its data is in `star-wars/js/characters.js` and
+`star-wars/js/relations.js`. Unofficial, and not affiliated with Lucasfilm or Disney.
+
 ## Run it
 
 There is no build step and there are no dependencies.

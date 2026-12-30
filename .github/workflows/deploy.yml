@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - run: mkdir _site && cp -r index.html style.css js fonts _site/
+      - run: mkdir _site && cp -r index.html style.css js fonts star-wars _site/ && rm -r _site/star-wars/test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
