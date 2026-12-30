@@ -1,0 +1,147 @@
+@font-face { font-family: Caslon; src: url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Caslon; src: url(fonts/libre-caslon-text-latin-ext-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: Caslon; font-style: italic; src: url(fonts/libre-caslon-text-latin-400-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Caslon; font-weight: 700; src: url(fonts/libre-caslon-text-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Caslon Display"; src: url(fonts/libre-caslon-display-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+
+/* After Oliver Byrne's Euclid (1847): flat primaries and black on white.
+   Yellow is what is given, blue extends, red refutes. */
+:root {
+  color-scheme: light;
+  --paper: #fff; --ink: #161616; --soft: #5c5c5c;
+  --yellow: #f7b90f; --blue: #1259a8; --red: #d9291c;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Caslon, Georgia, serif; display: flex; flex-direction: column; overflow-x: clip; }
+h1, h2, p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+button, select, input { font: inherit; color: inherit; }
+button, select { min-height: 44px; padding: 0 14px; background: none; border: 2px solid var(--ink); border-radius: 0; cursor: pointer; }
+button:hover, select:hover { background: #f0f0f0; }
+button.solid { background: var(--ink); color: #fff; }
+button.solid:hover { background: #3a3a3a; }
+button.plus { background: var(--blue); border-color: var(--blue); color: #fff; }
+button.plus:hover { background: #0c4485; }
+button.minus { background: var(--red); border-color: var(--red); color: #fff; }
+button.minus:hover { background: #ae1e13; }
+b.plus { color: var(--blue); } b.minus { color: var(--red); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 24px; }
+.brand { font-weight: 700; font-size: 18px; white-space: nowrap; }
+#controls { display: flex; gap: 8px; }
+fieldset { display: flex; margin: 0; padding: 0; border: 2px solid var(--ink); }
+fieldset span { display: grid; place-items: center; min-height: 40px; padding: 0 14px; cursor: pointer; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset label { position: relative; }
+fieldset input:checked + span { background: var(--ink); color: #fff; }
+fieldset input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+#topic { width: 100%; }
+
+main { flex: 1; min-height: 0; display: grid; grid-template: "prop side" auto "board side" minmax(300px, 1fr) "note side" auto / minmax(0, 1fr) 340px; }
+h1 { grid-area: prop; padding: 12px 24px 16px; font: 400 clamp(28px, 3.7vw, 50px)/1.08 "Caslon Display", Caslon, serif; text-wrap: balance; }
+
+#board { grid-area: board; position: relative; overflow: hidden; margin: 0 24px; border: 2px solid var(--ink); touch-action: manipulation; }
+#board.over { box-shadow: inset 0 0 0 6px var(--yellow); }
+#threads { position: absolute; inset: 0; width: 100%; height: 100%; }
+#threads path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: miter; }
+#threads .unknown { stroke-dasharray: 2 7; stroke-width: 3; }
+#threads .plus { stroke: var(--blue); stroke-width: 5; }
+#threads .minus { stroke: var(--red); stroke-width: 4; }
+#threads .chain.unknown { stroke-width: 5; stroke-dasharray: 3 8; }
+#threads .chain.plus { stroke-width: 11; }
+#threads .chain.minus { stroke-width: 7; }
+#threads .off { opacity: .25; }
+.node { position: absolute; width: 124px; margin: -26px 0 0 -62px; min-height: 0; padding: 0; border: 0; display: flex; flex-direction: column; align-items: center; touch-action: none; cursor: grab; line-height: 1.15; }
+.node:hover { background: none; }
+.node:active { cursor: grabbing; }
+.node svg { width: 52px; height: 52px; overflow: visible; }
+.node span { margin-top: 3px; padding: 1px 5px; background: var(--paper); font-weight: 700; font-size: 15px; }
+.node.loose { color: var(--soft); } .node.loose svg { stroke-dasharray: 3 2; }
+.node.off { opacity: .35; }
+.node[aria-pressed=true] span { background: var(--ink); color: #fff; }
+.judge { position: absolute; width: 44px; height: 44px; min-height: 0; margin: -22px; padding: 0; border: 0; border-radius: 50%; background: none !important; }
+.judge i { display: grid; place-items: center; width: 28px; height: 28px; margin: auto; border-radius: 50%; border: 2px solid var(--ink); background: #fff; font: 700 15px/1 Caslon, serif; }
+.judge.plus i { background: var(--blue); border-color: var(--blue); color: #fff; }
+.judge.minus i { background: var(--red); border-color: var(--red); color: #fff; }
+.judge:hover i, .judge[aria-pressed=true] i { box-shadow: 0 0 0 4px var(--yellow); }
+.judge.off { opacity: .35; }
+
+#note { grid-area: note; min-height: 148px; padding: 14px 24px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; }
+#note > div:first-child { max-width: 66ch; }
+#note .lead { font-size: 19px; line-height: 1.3; margin-bottom: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; flex: none; }
+
+#side { grid-area: side; background: var(--yellow); display: flex; flex-direction: column; overflow-y: auto; }
+.tools { position: sticky; top: 0; z-index: 1; background: var(--yellow); padding: 16px 20px 10px; display: grid; gap: 10px; }
+.tools h2 { font-size: 19px; line-height: 1.3; }
+.tools input { width: 100%; min-height: 44px; padding: 0 12px; background: #fff; border: 2px solid var(--ink); border-radius: 0; font-size: 16px; }
+.row { display: flex; gap: 8px; }
+.row button { flex: 1; }
+#side button:not(.solid, .card):hover { background: #ffd154; }
+.era { font-size: 15px; font-weight: 400; font-style: italic; margin: 12px 20px 2px; }
+.card { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 0 12px; width: 100%; min-height: 52px; padding: 4px 20px; border: 0; text-align: left; line-height: 1.25; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.card svg { width: 30px; height: 30px; grid-row: span 2; }
+.card b { align-self: end; } .card small { font-size: 14px; align-self: start; }
+.card:hover { background: #ffd154; }
+.card:disabled { opacity: .4; cursor: default; background: none; }
+.card.hinted { background: #fff; }
+.empty { padding: 8px 20px; }
+.end { height: 20px; flex: none; }
+
+.proof { padding: 20px; }
+.proof .total { font: 400 68px/1 "Caslon Display", Caslon, serif; }
+.proof h2 { font-size: 19px; margin: 20px 0 6px; }
+.proof table, #rules table { width: 100%; border-collapse: collapse; }
+td { padding: 3px 0; border-bottom: 1px solid currentColor; } td:last-child { text-align: right; padding-left: 12px; white-space: nowrap; }
+.proof ol { margin: 0; padding: 0; list-style: none; }
+.proof li { padding: 8px 0; }
+.proof li svg { width: 48px; height: 14px; display: inline-block; vertical-align: -1px; margin-right: 6px; }
+.proof li path { fill: none; stroke: var(--blue); stroke-width: 6; }
+.proof li .minus { stroke: var(--red); stroke-width: 4; }
+.proof li p { font-size: 15px; }
+.qef { text-align: right; font-style: italic; font-size: 19px; margin: 4px 0 12px; }
+.proof > button { width: 100%; }
+
+#ghost { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; width: 124px; margin: -26px 0 0 -62px; text-align: center; font-weight: 700; line-height: 1.15; }
+#ghost svg { width: 52px; height: 52px; display: block; margin: auto; }
+#rules { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px; border: 2px solid var(--ink); }
+#rules::backdrop { background: rgb(22 22 22 / .6); }
+#rules h2 { font: 400 36px/1.1 "Caslon Display", Caslon, serif; }
+#rules > * { margin-bottom: 14px; }
+#rules form { margin: 0; }
+
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  body { min-height: 100dvh; }
+  header { position: relative; flex-wrap: wrap; padding: 6px 12px; gap: 4px; }
+  .brand { width: 100%; line-height: 40px; }
+  #rules-open { position: absolute; top: 4px; right: 12px; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+  #controls { width: 100%; }
+  #controls button, fieldset span { padding: 0 9px; white-space: nowrap; }
+  .topic { flex: 1; } #topic { padding: 0 6px; }
+  main { grid-template: "prop" auto "board" minmax(236px, 1fr) "note" auto "side" auto / minmax(0, 1fr); }
+  h1 { padding: 2px 12px 8px; font-size: clamp(24px, 6.6vw, 40px); }
+  #board { margin: 0 12px; }
+  .node { width: 100px; margin: -20px 0 0 -50px; } .node svg { width: 40px; height: 40px; }
+  .node span { font-size: 14px; }
+  #note { padding: 10px 12px 12px; min-height: 124px; scroll-margin-bottom: 150px; flex-direction: column; align-items: flex-start; justify-content: flex-start; font-size: 15px; }
+  #note .lead { font-size: 17px; }
+  #side { overflow: visible; }
+  #side:not(.done) { position: sticky; bottom: 0; z-index: 2; }
+  .tools { position: static; padding: 8px 12px 0; grid-template-columns: 1fr auto; align-items: center; }
+  .tools h2 { font-size: 16px; }
+  .row button { flex: none; padding: 0 12px; white-space: nowrap; }
+  .list { display: flex; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 4px 8px; }
+  .era, .end { display: none; }
+  .card { flex: none; width: auto; min-width: 88px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: flex-start; gap: 3px; text-align: center; touch-action: pan-x; }
+  .card b { align-self: center; font-size: 15px; white-space: nowrap; } .card small { align-self: center; font-size: 13px; white-space: nowrap; }
+  .card.hinted { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .proof { padding: 16px 12px 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .node.fresh svg { animation: set .28s cubic-bezier(.2, .9, .3, 1.3); }
+  @keyframes set { from { transform: scale(1.5); } }
+}

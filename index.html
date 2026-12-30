@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web of Philosophy</title>
+<meta name="claude:search" content="A puzzle game about western philosophy. The player gets a topic and two philosophers, drags other philosophers onto a board, and joins the pair in as few leaps as possible through who answered whom, judging each link as extending or refuting. Styled like Byrne's coloured Euclid. A connection or six-degrees game.">
+<meta name="description" content="Join two philosophers through the arguments of others, in as few leaps as you can.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 25 25 7' stroke='%23d9291c' stroke-width='4'/%3E%3Ccircle cx='8' cy='24' r='7' fill='%23f7b90f'/%3E%3Cpath d='M17 1h14v14H17z' fill='%231259a8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">Web of Philosophy</p>
+  <form id="controls">
+    <fieldset>
+      <legend class="sr">Difficulty</legend>
+      <label><input type="radio" name="mode" value="easy" id="mode-easy" checked><span>Easy</span></label>
+      <label><input type="radio" name="mode" value="full" id="mode-full"><span>Full</span></label>
+    </fieldset>
+    <label class="topic"><span class="sr">Topic</span><select id="topic"><option value="">Any topic</option></select></label>
+    <button class="solid" id="new">New puzzle</button>
+    <button type="button" id="rules-open">Rules</button>
+  </form>
+</header>
+
+<main>
+  <h1 id="proposition"></h1>
+  <section id="board" aria-label="Board">
+    <svg id="threads" aria-hidden="true"></svg>
+    <div id="nodes"></div>
+  </section>
+  <section id="note" aria-live="polite"></section>
+  <aside id="side"></aside>
+</main>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <h2 id="rules-title">How to play</h2>
+  <p>You are given a topic and two philosophers. Join them through others who answered one another on that topic, in as few leaps as you can.</p>
+  <p>Drag a philosopher onto the board, or tap their name. If they argued with anyone already there, on this topic, a thread appears between them.</p>
+  <p>Then judge the thread. Did the later thinker <b class="plus">extend</b> the earlier one’s argument, or <b class="minus">refute</b> it?</p>
+  <table>
+    <tbody id="points"></tbody>
+  </table>
+  <p>Only threads in your finished chain count towards the bonus. A philosopher you take off the board still counts as left over.</p>
+  <p><b>Easy</b> gives you a short list and a short chain. <b>Full</b> gives you everyone, including people with nothing to say on the topic.</p>
+  <form method="dialog"><button class="solid">Play</button></form>
+</dialog>
+
+<div id="ghost" aria-hidden="true" hidden></div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
